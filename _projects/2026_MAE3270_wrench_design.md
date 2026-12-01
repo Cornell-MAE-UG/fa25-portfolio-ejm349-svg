@@ -172,6 +172,30 @@ Figure 1: MATLAB Script Output for Baseline Design
 
 Utilizing the instructions and CAD file provided of the baseline design, the FEM results are shown below:
 
+![Shaded rendering of earlier version]({{ "/assets/images/stress_out.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure 2: Ansys FEM Normal Stress Result for Baseline Design
+</p>
+
+![Shaded rendering of earlier version]({{ "/assets/images/stress_in.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure 3: Ansys FEM High Normal Stress from Concentration Factors
+</p>
+
+![Shaded rendering of earlier version]({{ "/assets/images/deflection.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure 4: Ansys FEM Deflection Result for Baseline Design
+</p>
+
+Thus, as shown above, can see that:
+
+$$\sigma_{\max} = \text{96.156 ksi}$$
+
+$$x_p = \text{0.4667 in}$$
+
 ##### Questions
 
 *<u>How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?</u>*
