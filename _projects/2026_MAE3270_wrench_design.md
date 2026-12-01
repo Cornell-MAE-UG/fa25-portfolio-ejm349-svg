@@ -31,7 +31,7 @@ The base design is a set of dimensions and material properties given as part of 
 
 * **Maximum deflection:**
  
-  $$x_p = \frac{P L^3}{3 E I}$$
+  $$\delta_p = \frac{P L^3}{3 E I}$$
 
 * **Volume, weight, and material cost:**
   
@@ -41,7 +41,7 @@ For the baseline design, I have reported the maximum normal stress (ignoring any
 
 $$\sigma_{\max} = \text{35.56 ksi}$$
 
-$$x_p = \text{0.4214 in}$$
+$$\delta_p = \text{0.4214 in}$$
 
 The MATLAB script used for this is below:
 
@@ -172,7 +172,7 @@ Figure 1: MATLAB Script Output for Baseline Design
 
 Utilizing the instructions and CAD file provided of the baseline design, the FEM results are shown below:
 
-![Shaded rendering of earlier version]({{ "/assets/images/stress_out.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/stress_out.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
 Figure 2: Ansys FEM Normal Stress Result for Baseline Design
@@ -184,7 +184,7 @@ Figure 2: Ansys FEM Normal Stress Result for Baseline Design
 Figure 3: Ansys FEM High Normal Stress from Concentration Factors
 </p>
 
-![Shaded rendering of earlier version]({{ "/assets/images/deflection.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/deflection.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
 Figure 4: Ansys FEM Deflection Result for Baseline Design
@@ -194,7 +194,7 @@ Thus, as shown above, can see that:
 
 $$\sigma_{\max} = \text{96.156 ksi}$$
 
-$$x_p = \text{0.4667 in}$$
+$$\delta_p = \text{0.4667 in}$$
 
 ##### Questions
 
