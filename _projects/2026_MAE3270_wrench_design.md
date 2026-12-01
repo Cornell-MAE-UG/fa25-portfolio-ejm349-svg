@@ -11,7 +11,150 @@ image: /assets/images/torque_wrench.png
 
 *Results from Hand Calculation of Base Design*
 
-XX
+The base design is a set of dimensions and material properties given as part of the assignment. Using a MATLAB script I wrote, the performance of this design is calcuated via hand calculations. The constraints taken into consideration were: max deflection, factor of safety (for yield, fracture, and fatigue), and environmental factors (cost, machinability, recyclability, etc.). The governing equations used for this analysis are as follows:
+
+* **Area moment of inertia (rectangular cross section):**
+  $$I = \frac{b h^3}{12}$$
+
+* **Applied load from torque rating:**
+  $$P = \frac{T}{L}$$
+
+* **Maximum bending normal stress:**
+  $$\sigma_{\max} = \frac{T h}{2 I}$$
+
+* **Factors of safety (yield, crack growth / fracture, and fatigue):**
+  $$X_o = \frac{\sigma_u}{\sigma_{\max}}, \qquad K_I = F \sigma_{\max} \sqrt{\pi a}, \qquad X_k = \frac{K_{IC}}{K_I}, \qquad X_s = \frac{\sigma_a}{\sigma_{\max}}$$
+
+* **Maximum deflection:**
+  $$x_p = \frac{P L^3}{3 E I}$$
+
+* **Volume, weight, and material cost:**
+  $$V = L b h, \qquad W = V \rho, \qquad C_{\text{mat}} = W \cdot c_{\text{lb}}$$
+
+For the baseline design, I have reported the maximum normal stress (ignoring any stress concentrations) and the maximum deflection below:
+
+X
+
+The MATLAB script used for this is below:
+
+```python
+% MAE 3270 Final HW Design Project: Torque Wrench
+% Ethan Moger (ejm349)
+
+% Input geometric constants, material constants, and other constants
+L=16; % inches
+h=0.45; % inches
+b=0.5; % inches
+E=32*10^6; % psi
+sigma_u=370*10^3; % ultimate strength (psi)
+K_IC=15*10^3; % fracture toughness (psi-in^.5)
+sigma_a=150*10^3; % allowable stress for given N_hat
+material_name='M42 Steel';
+rho=0.29; % density (pounds per cubic inch)
+cost=6; % dollars per pound
+fresh_water_resistance='acceptable';
+machinability='average';
+recyclable='yes';
+
+% Change formula if needed (different geometric shape)
+I=b*h^3/12; % in^4
+F=1.12; % geometric factor; chosen based on design
+
+% Given constants (not to be changed)
+a=0.04; % inches; crack length
+T=600; % in-lbf; specific torque rating on torque wrench
+X_o_needed=2; % yield factor of safety
+X_k_needed=2; % safety factor for crack growth
+X_s_needed=1.5; % fatigue stress safety factor
+x_p_needed=1; % inches; max deflection at T=600 in-lbf
+N_hat=10^5; % cyles
+
+% Calculate max stress
+sigma_max=T*h/(2*I);
+
+% Calculate safety factor against yielding
+X_o=sigma_u/sigma_max;
+
+% Calculate safety factor against crack growth
+K_I=F*sigma_max*sqrt(pi*a);
+X_k=K_IC/K_I;
+
+% Calculate safety factor for fatigue stress
+X_s=sigma_a/sigma_max;
+
+% Calculate corresponding point load P
+P=T/L;
+
+% Calculate maximum deflection (deflection in handle)
+x_p=P*L^3/(3*E*I);
+
+% Calculate volume
+volume = L*b*h; % cubic inches
+weight = volume*rho; % pounds
+material_cost = weight*cost; % dollars
+
+% Summarize results nicely-------------------------------
+fprintf('\n=== Torque Wrench Design Summary ===\n');
+fprintf('\nStress and deflection analysis');
+fprintf('\nMaterial: %s\n', material_name);
+
+% Point load P
+fprintf('Point load P: %.2f lbf\n', P);
+
+% Max bending stress
+fprintf('Max bending stress: %.2f ksi\n', sigma_max/1000);
+
+% Yield safety factor
+if X_o >= X_o_needed
+    fprintf('[PASS] Yield (strength) FOS: %.2f\n', X_o);
+else
+    fprintf('[FAIL] Yield (strength) FOS: %.2f\n', X_o);
+end
+
+% Fracture / crack growth safety factor
+if X_k >= X_k_needed
+    fprintf('[PASS] Crack growth FOS: %.2f\n', X_k);
+else
+    fprintf('[FAIL] Crack growth FOS: %.2f\n', X_k);
+end
+
+% Fatigue stress safety factor
+if X_s >= X_s_needed
+    fprintf('[PASS] Fatigue stress FOS: %.2f\n', X_s);
+else
+    fprintf('[FAIL] Fatigue stress FOS: %.2f\n', X_s);
+end
+
+% Maximum deflection
+if x_p >= x_p_needed
+    fprintf('[PASS] Max deflection: %.4f in\n', x_p);
+else
+    fprintf('[FAIL] Max deflection: %.4f in\n', x_p);
+end
+
+% Overall pass/fail check
+all_passed = (X_o >= X_o_needed) && (X_k >= X_k_needed) && ...
+    (X_s >= X_s_needed) && (x_p >= x_p_needed);
+
+fprintf('\nOverall Design Status: ');
+if all_passed
+    fprintf('[PASS] All requirements\n');
+else
+    fprintf('[FAIL] One or more requirements\n');
+end
+
+% Material and manufacturing information
+fprintf('\nMaterial and manufacturing information\n');
+fprintf('Weight: %.4f lb\n', weight);
+fprintf('Material cost: $%.2f\n', material_cost);
+fprintf('Fresh water resistance: %s\n', fresh_water_resistance);
+fprintf('Machinability: %s\n', machinability);
+fprintf('Recyclable: %s\n', recyclable);
+```
+
+The output is shown below: 
+
+![Shaded rendering of earlier version]({{ "/assets/images/base_output.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
 
 *Results from FEM Calculation of Base Design*
 
