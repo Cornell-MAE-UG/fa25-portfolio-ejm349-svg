@@ -11,7 +11,7 @@ image: /assets/images/torque_wrench.png
 
 *<u>Results from Hand Calculation of Base Design</u>*
 
-The base design is a set of dimensions and material properties given as part of the assignment. Using a MATLAB script I wrote, the performance of this design is calcuated via hand calculations. The constraints taken into consideration were: max deflection, factor of safety (for yield, fracture, and fatigue), and environmental factors (cost, machinability, recyclability, etc.). The governing equations used for this analysis are as follows:
+The base design is a set of dimensions and material properties given as part of the assignment. Using a MATLAB script I wrote, the performance of this design is calculated via hand calculations. The constraints taken into consideration were: max deflection, factor of safety (for yield, fracture, and fatigue), and environmental factors (cost, machinability, recyclability, etc.). The governing equations used for this analysis are as follows:
 
 * **Area moment of inertia (rectangular cross section):**
   
@@ -164,9 +164,13 @@ The output is shown below:
 
 ![Shaded rendering of earlier version]({{ "/assets/images/base_output.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
 
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure 1: MATLAB Script Output for Baseline Design
+</p>
+
 *<u>Results from FEM Calculation of Base Design</u>*
 
-XX
+Utilizing the instructions and CAD file provided of the baseline design, the FEM results are shown below:
 
 ##### Questions
 
@@ -180,6 +184,11 @@ XX
 
 #### My Design
 ##### Results
+
+*<u>Process of Developing my Own Design</u>*
+
+To generate my own design that meets the given criteria, the MATLAB script shown above was iteratively used with different geometries (adjusting moment of inertia accordingly) and different materials. This was continued until a design that was sufficiently strong, could displace enough, was relatively light weight, cheap, environmentally adept, and machinable was created. Below I display a CAD model, explain how the material was chosen, show the FEM analysis, and provide a summary of performance.
+
 
 *<u>Images of CAD Model with Dimensions</u>*
 
