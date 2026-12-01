@@ -172,7 +172,7 @@ Figure 1: MATLAB Script Output for Baseline Design
 
 Utilizing the instructions and CAD file provided of the baseline design, the FEM results are shown below:
 
-![Shaded rendering of earlier version]({{ "/assets/images/stress_out.png" | relative_url }}){: style="display:block; margin:0 auto; width:700px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/stress_out.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
 Figure 2: Ansys FEM Normal Stress Result for Baseline Design
@@ -184,7 +184,7 @@ Figure 2: Ansys FEM Normal Stress Result for Baseline Design
 Figure 3: Ansys FEM High Normal Stress from Concentration Factors
 </p>
 
-![Shaded rendering of earlier version]({{ "/assets/images/deflection.png" | relative_url }}){: style="display:block; margin:0 auto; width:700px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/deflection.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
 Figure 4: Ansys FEM Deflection Result for Baseline Design
