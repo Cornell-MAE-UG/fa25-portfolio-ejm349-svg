@@ -190,7 +190,7 @@ Figure 3: Ansys FEM High Normal Stress from Concentration Factors
 Figure 4: Ansys FEM Deflection Result for Baseline Design
 </p>
 
-Thus, as shown above, can see that:
+Thus, as shown above, we can see that:
 
 $$\sigma_{\max} = \text{96.156 ksi}$$
 
@@ -200,11 +200,19 @@ $$\delta_p = \text{0.4667 in}$$
 
 *<u>How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?</u>*
 
-XX
+Comparing the value for maximum normal stress between the FEM and hand calculations shows that there is a large difference between the two. More specifically, the percent difference is as follows:
+
+$$\left| \frac{\sigma_{\max,\text{hand}} - \sigma_{\max,\text{FEM}}}{\frac{\sigma_{\max,\text{hand}} + \sigma_{\max,\text{FEM}}}{2}} \right| \times 100\% = \left| \frac{35.56 - 96.156}{\frac{35.56 + 96.156}{2}} \right| \times 100\% = 92.01\%$$
+
+A percent difference of 92.01% indicates essentially no agreement between the two values. The main reason these values differ by so much is due to stress concentrations. The hand calculations model the beam as a uniform rectangular beam under pure bending, ignoring stress concentrations. A real torque wrench model includes geometric discontinuities and sharp corners, such as where the driver meets the main shaft. This leads to extremely large stresses at this corner as shown in Figure 3. This creates the much higher maximum normal stress captured by the FEM but not the hand calculations -- explaining the difference. It is worth noting that using the probe feature in the handle of the wrench around the driver, the stress read is 35.51 ksi, which is much closer to the hand calculation prediction. This further shows that the stress concentrations are the reason why there is such a large percent difference.
 
 *<u>How do the FEM and hand calculated displacements compare? If they differ, why?</u>*
 
-XX
+Comparing the displacement values shows that there is a small difference between the two. The percent difference is as follows:
+
+$$\left| \frac{\delta_{p,\text{hand}} - \delta_{p,\text{FEM}}}{\frac{\delta_{p,\text{hand}} + \delta_{p,\text{FEM}}}{2}} \right| \times 100\% = \left| \frac{0.4214 - 0.4667}{\frac{0.4214 + 0.4667}{2}} \right| \times 100\% = 10.20\%$$
+
+A percent difference of ~10% indicates strong agreement between the FEM and hand calculation values. Notice that the FEM value is slightly larger. This is likely due to a few reasons. Firstly, the hand calculation neglects effect of any shear stresses, while the FEM considers them. This causes the FEM to predict a larger deflection. Secondly, the hand calculations assume the handle is clamped at the end while the FEM was created such that the drive is clamped. These different boundary conditions further contribute to the difference observed, and cause the FEM result to be larger. Nevertheless, the hand calculation is still very accurate as seen through this small percent difference.
 
 #### My Design
 ##### Results
