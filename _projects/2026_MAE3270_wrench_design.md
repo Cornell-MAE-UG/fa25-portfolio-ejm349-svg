@@ -27,7 +27,7 @@ The base design is a set of dimensions and material properties given as part of 
 
 * **Factors of safety (yield, crack growth / fracture, and fatigue):**
   
-  $$X_o = \frac{\sigma_u}{\sigma_{\max}}, \qquad K_I = F \sigma_{\max} \sqrt{\pi a}, \qquad X_k = \frac{K_{IC}}{K_I}, \qquad X_s = \frac{\sigma_a}{\sigma_{\max}}$$
+  $$X_o = \frac{\sigma_o}{\sigma_{\max}}, \qquad K_I = F \sigma_{\max} \sqrt{\pi a}, \qquad X_k = \frac{K_{IC}}{K_I}, \qquad X_s = \frac{\sigma_a}{\sigma_{\max}}$$
 
 * **Maximum deflection:**
  
@@ -228,7 +228,59 @@ XX
 
 *<u>Material Used and its Properties</u>*
 
-XX
+First, I will describe how I went about choosing my material. In lecture, given our constraints, we found material indices that could help with initial material screening. What was derived is that we want to maximize the following values:
+
+$$M_1 = \frac{\sigma_o}{E}$$
+
+$$M_2 = \frac{K_{IC}}{E}$$
+
+So, I went to Granta and created my own material subset: alloy steels, carbon steels, and tool steels. I then plotted these two values on the X and Y axes to determine which metals maximized them. The plot is shown below: 
+
+![Shaded rendering of earlier version]({{ "/assets/images/two_indicies.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Granta Chart of Two Material Indices
+</p>
+
+Then, using the same subset, I plotted the first material index (involving yield) and the cost per unit volume of the material. The plot is shown below: 
+
+![Shaded rendering of earlier version]({{ "/assets/images/index_cost.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Yield Strength Index vs. Cost per Unit Volume
+</p>
+
+Lastly, I plotted the same material index (involving yield) and the density of the material. The plot is shown below:
+
+![Shaded rendering of earlier version]({{ "/assets/images/index_density.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Yield Strength Index vs. Density
+</p>
+
+From these plots, I narrowed my material options to: Low Alloy Steel, 300M (high carbon), quenched & tempered and Tool steel, AISI A7 (air-hardening cold work). They balance high values for the material indices above (high strength), high ductility, and relatively low cost and weight.
+
+Note: because I am using ductile metals, the yield failure will be considered instead of brittle failure.
+
+I then selected Low Alloy Steel, 300M (high carbon), quenched & tempered as the material I wanted to use. As seen in the plots, it has a slightly larger value for the second index, a lower price, and only a slightly higher density. Furthermore, the tool steel had a bad machinability rating while the alloy steel had a good machinability rating. Both are recyclable and have acceptable fresh water corrosion resistance.
+
+The relevant mechanical properties for Low Alloy Steel, 300M (high carbon), quenched & tempered from Granta are:
+
+$$E = 30.5 \times 10^6 \text{ psi}$$
+
+$$\sigma_o = 254 \text{ ksi}$$
+
+$$\nu = 0.333$$
+
+$$K_{IC} = 52 \text{ ksi}\cdot\text{in}^{0.5}$$
+
+$$\sigma_a = 160 \text{ ksi}$$
+
+$$\rho = 0.284 \text{ lb/in}^3$$
+
+$$c = 0.925 \text{ USD/lb}$$
+
+Note: fatigue strength is at $10^5$ cycles; material is recyclable; material has good machinability; material is fresh water corrosion resistant.
 
 *<u>Diagram of How Loads and Boundary Conditions were Applied in FEM Model</u>*
 
