@@ -219,8 +219,36 @@ A percent difference of ~10% indicates strong agreement between the FEM and hand
 
 *<u>Process of Developing my Own Design</u>*
 
-To generate my own design that meets the given criteria, the MATLAB script shown above was iteratively used with different geometries (adjusting moment of inertia accordingly) and different materials. This was continued until a design that was sufficiently strong, could displace enough, was relatively light weight, cheap, environmentally adept, and machinable was created. Below I display a CAD model, explain how the material was chosen, show the FEM analysis, and provide a summary of performance.
+To generate my own design that meets the given criteria, the MATLAB script shown above was iteratively used with different geometries (adjusting moment of inertia accordingly) and different materials. This was continued until a design that was sufficiently strong, could displace enough, was relatively light weight, cheap, environmentally adept, and machinable was created. 
 
+Because I chose a design that has a shaft with circular cross section and then switches to rectangular where the driver is attached, I needed to decide which cross-section to model in the MATLAB script to get an idea of if it meets requirements before proceeding with FEM. Because there are two different cross-sections, I modeled a bar that has the two cross sections over the whole length independently, to confirm both meet all of the requirements. The advantage of then combining them is to reduce weight/cost, increase deflection, but maintain strength in comparison to a purely square cross section. After multiple iterations, the final results and dimensions of this are below:
+
+![Shaded rendering of earlier version]({{ "/assets/images/final_design_results.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: MATLAB Script Output for Final Design Pure Square Cross-Section
+</p>
+
+For the following dimensions:
+
+- $L = 20\text{ in}$
+- $h = 0.40\text{ in}$
+- $b = 0.40\text{ in}$
+
+![Shaded rendering of earlier version]({{ "/assets/images/circular_results.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: MATLAB Script Output for Final Design Pure Circular Cross-Section
+</p>
+
+For the following dimensions:
+
+- $L = 20\text{ in}$
+- $r = 0.23\text{ in}$
+
+Note: because a bar of purely one of the two cross-sections meets all requirements in both cases, I expect a combination of the two will as well. The advantage of combining them is it will reduce weight and cost in comparison to the square cross section as well as increase deflection, while also providing more strength in comparison to purely circular cross-section. It is a favorable average of the two. 
+
+Below I display a CAD model with more in-depth dimensioning, explain how the material was chosen, show the FEM analysis, and provide a summary of performance.
 
 *<u>Images of CAD Model with Dimensions</u>*
 
