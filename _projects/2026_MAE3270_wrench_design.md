@@ -212,7 +212,7 @@ Comparing the displacement values shows that there is a small difference between
 
 $$\left| \frac{\delta_{p,\text{hand}} - \delta_{p,\text{FEM}}}{\frac{\delta_{p,\text{hand}} + \delta_{p,\text{FEM}}}{2}} \right| \times 100\% = \left| \frac{0.4214 - 0.4667}{\frac{0.4214 + 0.4667}{2}} \right| \times 100\% = 10.20\%$$
 
-A percent difference of ~10% indicates strong agreement between the FEM and hand calculation values. Notice that the FEM value is slightly larger. This is likely due to a few reasons. Firstly, the hand calculation neglects effect of any shear stresses, while the FEM considers them. This causes the FEM to predict a larger deflection. Secondly, the hand calculations assume the handle is clamped at the end while the FEM was created such that the drive is clamped. These different boundary conditions further contribute to the difference observed, and cause the FEM result to be larger. Nevertheless, the hand calculation is still very accurate as seen through this small percent difference.
+A percent difference of ~10% indicates strong agreement between the FEM and hand calculation values. Notice that the FEM value is slightly larger. This is likely due to a few reasons. Firstly, the hand calculation neglects the effect of any shear stresses, while the FEM considers them. This causes the FEM to predict a larger deflection. Secondly, the hand calculations assume the handle is clamped at the end while the FEM was created such that the drive is clamped. These different boundary conditions further contribute to the difference observed, and cause the FEM result to be larger. Nevertheless, the hand calculation is still very accurate as seen through this small percent difference.
 
 #### My Design
 ##### Results
@@ -252,7 +252,19 @@ Below I display a CAD model with more in-depth dimensioning, explain how the mat
 
 *<u>Images of CAD Model with Dimensions</u>*
 
-XX
+Below I have attached multiple figures of my CAD model. The first shows an overall image of the design in 3D. The second is a drawing I created in Fusion with all the relevant dimensions labeled. Most notably, it begins with a circular cross section of radius 0.23in, and then over a 1in length is lofted to a square cross section of length 0.4in. The drive is identical to the baseline design, and its centered distance L is 20in. 
+
+![Shaded rendering of earlier version]({{ "/assets/images/custom_cad_wrench.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Custom Fusion 360 Torque Wrench CAD Model
+</p>
+
+![Shaded rendering of earlier version]({{ "/assets/images/custom_cad_wrench_drawing.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Custom Fusion 360 Torque Wrench Dimensioned Drawing
+</p>
 
 *<u>Material Used and its Properties</u>*
 
@@ -290,7 +302,7 @@ From these plots, I narrowed my material options to: Low Alloy Steel, 300M (high
 
 Note: because I am using ductile metals, the yield failure will be considered instead of brittle failure.
 
-I then selected Low Alloy Steel, 300M (high carbon), quenched & tempered as the material I wanted to use. As seen in the plots, it has a slightly larger value for the second index, a lower price, and only a slightly higher density. Furthermore, the tool steel had a bad machinability rating while the alloy steel had a good machinability rating. Both are recyclable and have acceptable fresh water corrosion resistance.
+I then selected Low Alloy Steel, 300M (high carbon), quenched & tempered as the material I wanted to use. As seen in the plots, it has a slightly larger value for the second index, a lower price, and only a slightly higher density. Furthermore, the tool steel had a bad machinability rating while the alloy steel had a slightly better machinability rating (still not very good). Both are recyclable and have acceptable fresh water corrosion resistance.
 
 The relevant mechanical properties for Low Alloy Steel, 300M (high carbon), quenched & tempered from Granta are:
 
@@ -308,23 +320,60 @@ $$\rho = 0.284 \text{ lb/in}^3$$
 
 $$c = 0.925 \text{ USD/lb}$$
 
-Note: fatigue strength is at $10^5$ cycles; material is recyclable; material has good machinability; material is fresh water corrosion resistant.
+Note: fatigue strength is at $10^5$ cycles; material is recyclable; material has poor machinability; material is fresh water corrosion resistant.
 
 *<u>Diagram of How Loads and Boundary Conditions were Applied in FEM Model</u>*
 
-XX
+The boundary conditions applied are very similar to the ones chosen in the baseline design. The displacement condition of the drive is identical -- setting deflection equal to zero in all coordinate directions. The force is also identical, applied over the surface and equal to the given torque of 600 lbf(in). Because the moment arm in this design is longer (20in) the applied force is lower to create the same moment. More specifically, it is 30lbf to still create the same 600 lbf(in) moment. An image is below:
+
+![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_bcs.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Custom Torque Wrench Ansys FEM Boundary Conditions
+</p>
 
 *<u>Contour Plot of Maximum Normal Stresses from FEM</u>*
 
-XX
+A contour plot of the maximum normal stress is shown below. Notice that the maximum normal stress is slightly lower than from the baseline, implying the stress concentrations have been slightly reduced. Further, you can see a probe of a stress within the material at roughly the location of maximum stress (where stress concentrations are not present). It can be seen that this value is very comparable to the ones calculated in my hand calculations (MATLAB) above.
+
+![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_normal.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Custom Torque Wrench Ansys FEM Maximum Normal Stress
+</p>
 
 *<u>Summary of Results from FEM Calculation</u>*
 
-XX
+Above the contour plot of normal stress in the wrench was provided. Below I have provided the plot of deflection in the wrench as well. 
+
+![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_deflect.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
+
+<p style="text-align:center; font-style:italic; margin-top:4px;">
+Figure XX: Custom Torque Wrench Ansys FEM Maximum Deflection
+</p>
+
+Thus, we can see that the maximum values are:
+
+$$\sigma_{\max} = \text{93.367 ksi}$$
+
+$$\delta_p = \text{1.2759 in}$$
+
+Note: just like with the baseline design, the deflection value is very accurate (slightly larger than the MATLAB prediction above for the same reasons mentioned previously) and the normal stress value is far larger than the predicted due to stress concentrations. However, looking at the probed value at the assumed location for maximum normal stress ignoring concentrations, it is very similar to the MATLAB's predicted value.
 
 *<u>Weight, Cost, and Summary of Environmental Performance of Design</u>*
 
-XX
+In the MATLAB calculations above, estimates for the weight and cost were made with the constant cross-section shapes (circular and square). However, a more accurate method is finding the volume and weight of the design from Fusion after assigning the correct material. Doing so yielded the following values:
+
+* **Weight:** $0.995\text{ lbf}$
+* **Volume:** $3.504\text{ in}^3$
+
+This yields a total cost of:
+
+$$C = (0.995\text{ lbf})(0.925\text{ USD/lbf}) = \$0.920375 \approx \$0.92$$
+
+Note: these are very similar to the values derived from the MATLAB calculations.
+
+The remaining material properties are all determined from Granta. As mentioned previously, the material is recyclable, has poor machinability, and has 'acceptable' fresh water corrosion resistance. Thus, the material meets all of the environmental constraints of the problem, as well as all factors of safety, deflection, while having low weight and low cost. Although it is difficult to machine, I believe the low cost and weight are worth the longer machining time. The results of the MATLAB and FEM agree in this regard.
 
 ##### Reflection
 
