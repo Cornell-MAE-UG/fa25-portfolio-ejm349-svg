@@ -235,7 +235,7 @@ For the following dimensions:
 - $h = 0.40\text{ in}$
 - $b = 0.40\text{ in}$
 
-![Shaded rendering of earlier version]({{ "/assets/images/circular_results.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/circular_result.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
 Figure 6: MATLAB Script Output for Final Design Pure Circular Cross-Section
