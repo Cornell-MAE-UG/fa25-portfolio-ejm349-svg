@@ -226,7 +226,7 @@ Because I chose a design that has a shaft with circular cross section and then s
 ![Shaded rendering of earlier version]({{ "/assets/images/final_design_results.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: MATLAB Script Output for Final Design Pure Square Cross-Section
+Figure 5: MATLAB Script Output for Final Design Pure Square Cross-Section
 </p>
 
 For the following dimensions:
@@ -238,7 +238,7 @@ For the following dimensions:
 ![Shaded rendering of earlier version]({{ "/assets/images/circular_results.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: MATLAB Script Output for Final Design Pure Circular Cross-Section
+Figure 6: MATLAB Script Output for Final Design Pure Circular Cross-Section
 </p>
 
 For the following dimensions:
@@ -254,16 +254,16 @@ Below I display a CAD model with more in-depth dimensioning, explain how the mat
 
 Below I have attached multiple figures of my CAD model. The first shows an overall image of the design in 3D. The second is a drawing I created in Fusion with all the relevant dimensions labeled. Most notably, it begins with a circular cross section of radius 0.23in, and then over a 1in length is lofted to a square cross section of length 0.4in. The drive is identical to the baseline design, and its centered distance L is 20in. 
 
-![Shaded rendering of earlier version]({{ "/assets/images/custom_cad_wrench.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/custom_cad_wrench.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Custom Fusion 360 Torque Wrench CAD Model
+Figure 7: Custom Fusion 360 Torque Wrench CAD Model
 </p>
 
-![Shaded rendering of earlier version]({{ "/assets/images/custom_cad_wrench_drawing.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
+![Shaded rendering of earlier version]({{ "/assets/images/custom_cad_wrench_drawing.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Custom Fusion 360 Torque Wrench Dimensioned Drawing
+Figure 8: Custom Fusion 360 Torque Wrench Dimensioned Drawing
 </p>
 
 *<u>Material Used and its Properties</u>*
@@ -279,7 +279,7 @@ So, I went to Granta and created my own material subset: alloy steels, carbon st
 ![Shaded rendering of earlier version]({{ "/assets/images/two_indicies.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Granta Chart of Two Material Indices
+Figure 9: Granta Chart of Two Material Indices
 </p>
 
 Then, using the same subset, I plotted the first material index (involving yield) and the cost per unit volume of the material. The plot is shown below: 
@@ -287,7 +287,7 @@ Then, using the same subset, I plotted the first material index (involving yield
 ![Shaded rendering of earlier version]({{ "/assets/images/index_cost.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Yield Strength Index vs. Cost per Unit Volume
+Figure 10: Yield Strength Index vs. Cost per Unit Volume
 </p>
 
 Lastly, I plotted the same material index (involving yield) and the density of the material. The plot is shown below:
@@ -295,7 +295,7 @@ Lastly, I plotted the same material index (involving yield) and the density of t
 ![Shaded rendering of earlier version]({{ "/assets/images/index_density.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Yield Strength Index vs. Density
+Figure 11: Yield Strength Index vs. Density
 </p>
 
 From these plots, I narrowed my material options to: Low Alloy Steel, 300M (high carbon), quenched & tempered and Tool steel, AISI A7 (air-hardening cold work). They balance high values for the material indices above (high strength), high ductility, and relatively low cost and weight.
@@ -329,7 +329,7 @@ The boundary conditions applied are very similar to the ones chosen in the basel
 ![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_bcs.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Custom Torque Wrench Ansys FEM Boundary Conditions
+Figure 12: Custom Torque Wrench Ansys FEM Boundary Conditions
 </p>
 
 *<u>Contour Plot of Maximum Normal Stresses from FEM</u>*
@@ -339,7 +339,7 @@ A contour plot of the maximum normal stress is shown below. Notice that the maxi
 ![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_normal.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Custom Torque Wrench Ansys FEM Maximum Normal Stress
+Figure 13: Custom Torque Wrench Ansys FEM Maximum Normal Stress
 </p>
 
 *<u>Summary of Results from FEM Calculation</u>*
@@ -349,7 +349,7 @@ Above the contour plot of normal stress in the wrench was provided. Below I have
 ![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_deflect.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure XX: Custom Torque Wrench Ansys FEM Maximum Deflection
+Figure 14: Custom Torque Wrench Ansys FEM Maximum Deflection
 </p>
 
 Thus, we can see that the maximum values are:
