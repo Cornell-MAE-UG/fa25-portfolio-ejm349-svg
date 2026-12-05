@@ -6,6 +6,8 @@ technologies: Fusion 360, MATLAB, Ansys FEM
 image: /assets/images/torque_wrench.png
 ---
 
+Note: I completed this project on my own without a partner.
+
 #### The Baseline Design
 ##### Results
 
@@ -43,7 +45,7 @@ $$\sigma_{\max} = \text{35.56 ksi}$$
 
 $$\delta_p = \text{0.4214 in}$$
 
-The MATLAB script used for this is below:
+The MATLAB script used for this is below (baseline values):
 
 ```python
     % MAE 3270 Final HW Design Project: Torque Wrench
@@ -54,7 +56,7 @@ The MATLAB script used for this is below:
     h=0.45; % inches
     b=0.5; % inches
     E=32*10^6; % psi
-    sigma_u=370*10^3; % ultimate strength (psi)
+    sigma_o=370*10^3; % yield strength (psi)
     K_IC=15*10^3; % fracture toughness (psi-in^.5)
     sigma_a=150*10^3; % allowable stress for given N_hat
     material_name='M42 Steel';
@@ -75,13 +77,13 @@ The MATLAB script used for this is below:
     X_k_needed=2; % safety factor for crack growth
     X_s_needed=1.5; % fatigue stress safety factor
     x_p_needed=1; % inches; max deflection at T=600 in-lbf
-    N_hat=10^5; % cyles
+    N_hat=10^5; % cycles
 
     % Calculate max stress
     sigma_max=T*h/(2*I);
 
     % Calculate safety factor against yielding
-    X_o=sigma_u/sigma_max;
+    X_o=sigma_o/sigma_max;
 
     % Calculate safety factor against crack growth
     K_I=F*sigma_max*sqrt(pi*a);
@@ -329,7 +331,7 @@ The boundary conditions applied are very similar to the ones chosen in the basel
 ![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_bcs.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
 <p style="text-align:center; font-style:italic; margin-top:4px;">
-Figure 12: Custom Torque Wrench Ansys FEM Boundary Conditions
+Figure 12: Custom Torque Wrench Ansys FEM Boundary Conditions (Yellow, Zero Displacement; Red, 30lbf Force Over Area)
 </p>
 
 *<u>Contour Plot of Maximum Normal Stresses from FEM</u>*
@@ -358,6 +360,8 @@ $$\sigma_{\max} = \text{93.367 ksi}$$
 
 $$\delta_p = \text{1.2759 in}$$
 
+The torque wrench sensitivity from FEM is $2.13 \times 10^{-3}\text{ in/(in}\cdot\text{lbf)}$ (or $1.2759\text{ in}$ of deflection at $600\text{ in-lbf}$). This meets the minimum $1\text{ in}$ deflection requirement at rated torque.
+
 Note: just like with the baseline design, the deflection value is very accurate (slightly larger than the MATLAB prediction above for the same reasons mentioned previously) and the normal stress value is far larger than the predicted due to stress concentrations. However, looking at the probed value at the assumed location for maximum normal stress ignoring concentrations, it is very similar to the MATLAB's predicted value.
 
 *<u>Weight, Cost, and Summary of Environmental Performance of Design</u>*
@@ -379,16 +383,20 @@ The remaining material properties are all determined from Granta. As mentioned p
 
 *<u>What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</u>*
 
-XX
+Beyond raw material cost and recyclability, I would consider the amount of material being wasted due to the poor machinability characteristic. Although the geometry here is relatively simple, it is still a prominent factor when scaling production volume. Furthermore, energy consumption and tooling wear from manufacturing would also need to be considered. I would also consider applying surface coating to help with better corrosion protection and increase the quality of the product, while also keeping shipping weight in mind. 
+
+For safety and aesthetics, I would add a slip-resistant handle that is ergonomic for the user, ensure rounded edges to prevent hand lacerations under load, and add clear torque markings on the torque dial for a favorable user experience. Lastly, I would print clearly the maximum rated torque for the wrench on the dial to ensure a user does not attempt to go over that and prevent failure of the device. These are just a few more of the many factors at play.
 
 *<u>What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?</u>*
 
-XX
+Further information I would need includes: detailed modeling of the ratchet/drive head, fatigue life under a variety of amplitude loadings, the effect of stress concentrations and how to mitigate them through filleting and geometric changes. Also, I would need to learn more about manufacturing and how to design for manufacturability and assembly. When producing torque wrenches at scale, they need to be optimized for this process while being at a reliably high quality. I would need to create assembly instructions, toolpath planning, and learn more of the business side of operations. Information such as manufacturing cost and speed would be needed and the skills to optimize these are crucial.
 
 *<u>Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?</u>*
 
-XX
+I would start by talking to experienced machinists. This could include friends that work in the machine shop at Cornell, the staff in the shop, professors, and people from my hometown that I know have connections to that industry. Beyond leaning on the help of connections I have, primarily through Cornell, I could also reference ASME standards for torque tools, machinery handbooks by going to a library, or vendor tooling catalogs to take inspiration from. Overall, I would focus on trying to gain help from people I know that have experience in the field and learn from them, or reference various handbooks/standards produced by credible organizations.
 
 *<u>As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?</u>*
 
-XX
+Not only materials and manufacturing methods, but all subjects in engineering are continuously changing and developing. If an engineer does not have the skill of being a lifelong learner, they are going to fall behind in this regard, limiting their effectiveness as an engineer in the first place. Being an enthusiastic learner is critical in just about every engineering endeavor. Whether it be starting a new job, learning from colleagues, or trying to implement new technology to benefit your product, these all require the ability to adapt and learn. 
+
+Thus, I envision myself approaching continuous learning in the same way I do currently at Cornell: to go into problems with an open mind, try to learn from others, and embrace new changes in the field and understanding how I can use them to my advantage. When a partner on a group project makes a specific design decision or assumption that I find impressive or helpful, instead of taking it at face value, I try to understand where they came to that conclusion so I can learn from them. Practicing this skill now, and others similar to it, will make it far easier to continue implementing in my future career.
