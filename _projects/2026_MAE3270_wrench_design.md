@@ -304,7 +304,7 @@ From these plots, I narrowed my material options to: Low Alloy Steel, 300M (high
 
 Note: because I am using ductile metals, the yield failure will be considered instead of brittle failure.
 
-I then selected Low Alloy Steel, 300M (high carbon), quenched & tempered as the material I wanted to use. As seen in the plots, it has a slightly larger value for the second index, a lower price, and only a slightly higher density. Furthermore, the tool steel had a bad machinability rating while the alloy steel had a slightly better machinability rating (still not very good). Both are recyclable and have acceptable fresh water corrosion resistance.
+I then selected Low Alloy Steel, 300M (high carbon), quenched & tempered as the material I wanted to use. As seen in the plots, it has a slightly larger value for the second index, a lower price, and only a slightly higher density. Furthermore, the tool steel had a bad machinability rating while the alloy steel had a better machinability rating (moderate/good according to Granta). Both are recyclable and have acceptable fresh water corrosion resistance.
 
 The relevant mechanical properties for Low Alloy Steel, 300M (high carbon), quenched & tempered from Granta are:
 
@@ -322,7 +322,7 @@ $$\rho = 0.284 \text{ lb/in}^3$$
 
 $$c = 0.925 \text{ USD/lb}$$
 
-Note: fatigue strength is at $10^5$ cycles; material is recyclable; material has poor machinability; material is fresh water corrosion resistant.
+Note: fatigue strength is at $10^5$ cycles; material is recyclable; material has moderate/good machinability; material is fresh water corrosion resistant.
 
 *<u>Diagram of How Loads and Boundary Conditions were Applied in FEM Model</u>*
 
@@ -377,13 +377,13 @@ $$C = (0.995\text{ lbf})(0.925\text{ USD/lbf}) = \$0.920375 \approx \$0.92$$
 
 Note: these are very similar to the values derived from the MATLAB calculations.
 
-The remaining material properties are all determined from Granta. As mentioned previously, the material is recyclable, has poor machinability, and has 'acceptable' fresh water corrosion resistance. Thus, the material meets all of the environmental constraints of the problem, as well as all factors of safety, deflection, while having low weight and low cost. Although it is difficult to machine, I believe the low cost and weight are worth the longer machining time. The results of the MATLAB and FEM agree in this regard.
+The remaining material properties are all determined from Granta. As mentioned previously, the material is recyclable, has moderate/good machinability, and has 'acceptable' fresh water corrosion resistance. Thus, the material meets all of the environmental constraints of the problem, as well as all factors of safety, deflection, while having low weight and low cost. The results of the MATLAB and FEM agree in this regard.
 
 ##### Reflection
 
 *<u>What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</u>*
 
-Beyond raw material cost and recyclability, I would consider the amount of material being wasted due to the poor machinability characteristic. Although the geometry here is relatively simple, it is still a prominent factor when scaling production volume. Furthermore, energy consumption and tooling wear from manufacturing would also need to be considered. I would also consider applying surface coating to help with better corrosion protection and increase the quality of the product, while also keeping shipping weight in mind. 
+Beyond raw material cost and recyclability, I would consider the amount of material being wasted in the machining process. Although the geometry here is relatively simple, it is still a prominent factor when scaling production volume. Furthermore, energy consumption and tooling wear from manufacturing would also need to be considered. I would also consider applying surface coating to help with better corrosion protection and increase the quality of the product, while also keeping shipping weight in mind. 
 
 For safety and aesthetics, I would add a slip-resistant handle that is ergonomic for the user, ensure rounded edges to prevent hand lacerations under load, and add clear torque markings on the torque dial for a favorable user experience. Lastly, I would print clearly the maximum rated torque for the wrench on the dial to ensure a user does not attempt to go over that and prevent failure of the device. These are just a few more of the many factors at play.
 
