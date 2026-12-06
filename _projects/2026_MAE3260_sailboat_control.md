@@ -21,6 +21,3 @@ Or, see below to view without opening.
         width="100%" 
         height="600px">
 </iframe>
-
-
-l
