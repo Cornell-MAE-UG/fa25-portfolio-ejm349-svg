@@ -26,8 +26,6 @@ From this experience I learned a lot about the precision needed in mechanical de
 
 See below for links to our videos:
 
-### Video Links
-
 * [Watch the Dissection Video on YouTube](https://www.youtube.com/watch?v=_yzMNhmpTUE) — Step-by-step teardown of the Honda trimmer using shop tools.
 
 * [Watch the Fluid-Mechanical Analysis Video on YouTube](https://www.youtube.com/watch?v=FpWZRgsAMmM) — Venturi calculations, air-to-fuel ratio (AFR), and design takeaways.
