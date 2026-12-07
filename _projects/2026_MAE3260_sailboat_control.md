@@ -21,3 +21,11 @@ Or, see below to view without opening.
         width="100%" 
         height="600px">
 </iframe>
+
+
+Below is a screen recording of the simulation result:
+
+<video width="560" height="315" controls muted>
+  <source src="{{ '/assets/images/simulation.mp4' | relative_url }}" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
