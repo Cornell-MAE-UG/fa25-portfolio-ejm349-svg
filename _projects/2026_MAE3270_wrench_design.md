@@ -223,7 +223,7 @@ A percent difference of ~10% indicates strong agreement between the FEM and hand
 
 To generate my own design that meets the given criteria, the MATLAB script shown above was iteratively used with different geometries (adjusting moment of inertia accordingly) and different materials. This was continued until a design that was sufficiently strong, could displace enough, was relatively light weight, cheap, environmentally adept, and machinable was created. 
 
-Because I chose a design that has a shaft with circular cross section and then switches to rectangular where the driver is attached, I needed to decide which cross-section to model in the MATLAB script to get an idea of if it meets requirements before proceeding with FEM. Because there are two different cross-sections, I modeled a bar that has the two cross sections over the whole length independently, to confirm both meet all of the requirements. The advantage of then combining them is to reduce weight/cost, increase deflection, but maintain strength in comparison to a purely square cross section. After multiple iterations, the final results and dimensions of this are below:
+Because I chose a design that has a shaft with circular cross section and then switches to rectangular where the driver is attached, I needed to decide which cross-section to model in the MATLAB script to get an idea of if it meets requirements before proceeding with FEM. Because there are two different cross-sections, I modeled a bar that has the two cross sections over the whole length independently, to confirm both meet all of the requirements. The advantage of then combining them is to reduce weight/cost, increase deflection, improve ergonomics, but maintain strength by getting a mix of the properties of the two cross-sections. After multiple iterations, the final results and dimensions of this are below:
 
 ![Shaded rendering of earlier version]({{ "/assets/images/final_design_results.png" | relative_url }}){: style="display:block; margin:0 auto; width:400px;"}
 
@@ -248,7 +248,7 @@ For the following dimensions:
 - $L = 20\text{ in}$
 - $r = 0.23\text{ in}$
 
-Note: because a bar of purely one of the two cross-sections meets all requirements in both cases, I expect a combination of the two will as well. The advantage of combining them is it will reduce weight and cost in comparison to the square cross section as well as increase deflection, while also providing more strength in comparison to purely circular cross-section. It is a favorable average of the two. 
+Note: because a bar of purely one of the two cross-sections meets all requirements in both cases, I expect a combination of the two will as well. The advantage of combining them is it will reduce weight and cost in comparison to the circular cross section as well as increase deflection, while also providing more strength in comparison to purely circular cross-section. It is a favorable average of the two. 
 
 Below I display a CAD model with more in-depth dimensioning, explain how the material was chosen, show the FEM analysis, and provide a summary of performance.
 
@@ -326,7 +326,7 @@ Note: fatigue strength is at $10^5$ cycles; material is recyclable; material has
 
 *<u>Diagram of How Loads and Boundary Conditions were Applied in FEM Model</u>*
 
-The boundary conditions applied are very similar to the ones chosen in the baseline design. The displacement condition of the drive is identical -- setting deflection equal to zero in all coordinate directions. The force is also identical, applied over the surface and equal to the given torque of 600 lbf(in). Because the moment arm in this design is longer (20in) the applied force is lower to create the same moment. More specifically, it is 30lbf to still create the same 600 lbf(in) moment. An image is below:
+The boundary conditions applied are very similar to the ones chosen in the baseline design. The displacement condition of the drive is identical -- setting deflection equal to zero in all coordinate directions. The force application (not magnitude) is also identical, applied over the surface and equal to the given torque of 600 lbf(in) divided by the moment arm of 20in. Because the moment arm in this design is longer (20in) the applied force is lower to create the same moment. More specifically, it is 30lbf to still create the same 600 lbf(in) moment. An image is below:
 
 ![Shaded rendering of earlier version]({{ "/assets/images/custom_fem_bcs.png" | relative_url }}){: style="display:block; margin:0 auto; width:600px;"}
 
@@ -364,6 +364,8 @@ The torque wrench sensitivity from FEM is $2.13 \times 10^{-3}\text{ in/(in}\cdo
 
 Note: just like with the baseline design, the deflection value is very accurate (slightly larger than the MATLAB prediction above for the same reasons mentioned previously) and the normal stress value is far larger than the predicted due to stress concentrations. However, looking at the probed value at the assumed location for maximum normal stress ignoring concentrations, it is very similar to the MATLAB's predicted value.
 
+Because in this design we are ignoring stress concentrations for our analysis (an idealization), the factors of safety from the MATLAB above are accurate, and the design still passes all of the constraints (just like with the baseline design). In a more complete analysis, these stress concentrations would be considered.
+
 *<u>Weight, Cost, and Summary of Environmental Performance of Design</u>*
 
 In the MATLAB calculations above, estimates for the weight and cost were made with the constant cross-section shapes (circular and square). However, a more accurate method is finding the volume and weight of the design from Fusion after assigning the correct material. Doing so yielded the following values:
@@ -377,7 +379,7 @@ $$C = (0.995\text{ lbf})(0.925\text{ USD/lbf}) = \$0.920375 \approx \$0.92$$
 
 Note: these are very similar to the values derived from the MATLAB calculations.
 
-The remaining material properties are all determined from Granta. As mentioned previously, the material is recyclable, has moderate/good machinability, and has 'acceptable' fresh water corrosion resistance. Thus, the material meets all of the environmental constraints of the problem, as well as all factors of safety, deflection, while having low weight and low cost. The results of the MATLAB and FEM agree in this regard.
+The remaining material properties are all determined from Granta. As mentioned previously, the material is recyclable, has moderate/good machinability, and has 'acceptable' fresh water corrosion resistance. Thus, the material meets all of the environmental constraints of the problem, as well as all factors of safety, deflection, while having low weight and low cost. The results of the MATLAB and FEM agree in this regard. Hence, this design meets all of the defined constraints.
 
 ##### Reflection
 
